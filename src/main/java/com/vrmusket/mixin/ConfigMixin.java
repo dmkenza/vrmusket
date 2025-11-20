@@ -19,13 +19,13 @@ public class ConfigMixin {
 //        Config.dispenserBulletStdDev *= 0.00f;
 
         // Increase the reload time (loadingStageDuration)
-        Config.loadingStageDuration *= 1.2f;
-
-       // Increase the damage
-        Config.musketDamage *= 1.2f;
-        Config.blunderbussDamage *= 1.2f;
-        Config.pistolDamage *= 1.2f;
-        Config.dispenserDamage *= 1.2f;
+//        Config.loadingStageDuration *= 1.2f;
+//
+//       // Increase the damage
+//        Config.musketDamage *= 1.2f;
+//        Config.blunderbussDamage *= 1.2f;
+//        Config.pistolDamage *= 1.2f;
+//        Config.dispenserDamage *= 1.2f;
 
 //        Config.musketBulletSpeed = 1f;
 //        Config.blunderbussBulletSpeed =1f;

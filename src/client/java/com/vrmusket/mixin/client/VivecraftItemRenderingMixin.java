@@ -37,7 +37,7 @@ public class VivecraftItemRenderingMixin {
     )
     private static void injectMusketAsSpear(ItemStack itemStack, AbstractClientPlayer player, ItemRenderer itemRenderer, CallbackInfoReturnable<VivecraftItemRendering.VivecraftItemTransformType> cir) {
         if (!itemStack.isEmpty() && itemStack.getItem() instanceof GunItem) {
-            cir.setReturnValue(VivecraftItemRendering.VivecraftItemTransformType.Spear);
+            cir.setReturnValue(VivecraftItemRendering.VivecraftItemTransformType.SPEAR);
         }
     }
 
@@ -57,7 +57,7 @@ public class VivecraftItemRenderingMixin {
         }
         boolean isMusket = itemStack.getItem() instanceof GunItem;
 
-        if (itemTransformType == VivecraftItemRendering.VivecraftItemTransformType.Spear && isMusket) {
+        if (itemTransformType == VivecraftItemRendering.VivecraftItemTransformType.SPEAR && isMusket) {
 
             float gunAngle = DH.vr.getGunAngle();
             float scale = 0.75F;;

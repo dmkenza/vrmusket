@@ -63,12 +63,12 @@ public class VivecraftCompat {
 
 
     private static ControllerType getControllerTypeForHand(Player player, InteractionHand hand) {
+        boolean reverseHands = ClientDataHolderVR.getInstance().vrSettings.reverseHands;
         if (hand == InteractionHand.MAIN_HAND) {
-            return player.getMainArm() == HumanoidArm.RIGHT ? ControllerType.RIGHT : ControllerType.LEFT;
-        } else if (hand == InteractionHand.OFF_HAND) {
-            return player.getMainArm() == HumanoidArm.RIGHT ? ControllerType.LEFT : ControllerType.RIGHT;
+            return reverseHands ? ControllerType.LEFT : ControllerType.RIGHT;
+        } else {
+            return reverseHands ? ControllerType.RIGHT : ControllerType.LEFT;
         }
-        return null;
     }
 
 

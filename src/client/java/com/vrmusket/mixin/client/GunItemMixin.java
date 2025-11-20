@@ -83,7 +83,8 @@ public abstract class GunItemMixin {
     )
     private Vec3 redirectFireOrigin(double x, double y, double z, LivingEntity entity, ItemStack stack, Vec3 direction, Vec3 smokeOffset) {
         if (y == entity.getEyeY()) {
-            InteractionHand hand = entity.getUsedItemHand();
+//            InteractionHand hand = entity.getUsedItemHand();
+            InteractionHand hand = InteractionHand.MAIN_HAND;
             return VivecraftCompat.getFireOrigin(entity, hand);
         }
         return new Vec3(x, y, z);
@@ -104,7 +105,8 @@ public abstract class GunItemMixin {
             return originalDirection;
         }
 
-        InteractionHand hand = entity.getUsedItemHand();
+//        InteractionHand hand = entity.getUsedItemHand();
+        InteractionHand hand = InteractionHand.MAIN_HAND;
         capturedDirection = VivecraftCompat.getFireDirection(entity, hand);
         return capturedDirection;
     }
