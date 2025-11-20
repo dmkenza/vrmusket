@@ -24,9 +24,24 @@ public class VRMusket implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		Registry.register(BuiltInRegistries.ITEM, new ResourceLocation(MOD_ID, "wooden_stock"), WOODEN_STOCK);
-		Registry.register(BuiltInRegistries.ITEM, new ResourceLocation(MOD_ID, "blunderbuss_barrel"), BLUNDERBUSS_BARREL);
-		Registry.register(BuiltInRegistries.ITEM, new ResourceLocation(MOD_ID, "musket_barrel"), MUSKET_BARREL);
+
+		Registry.register(
+				BuiltInRegistries.ITEM,
+				ResourceLocation.fromNamespaceAndPath(MOD_ID, "wooden_stock"),
+				WOODEN_STOCK
+		);
+
+		Registry.register(
+				BuiltInRegistries.ITEM,
+				ResourceLocation.fromNamespaceAndPath(MOD_ID, "blunderbuss_barrel"),
+				BLUNDERBUSS_BARREL
+		);
+
+		Registry.register(
+				BuiltInRegistries.ITEM,
+				ResourceLocation.fromNamespaceAndPath(MOD_ID, "musket_barrel"),
+				MUSKET_BARREL
+		);
 
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(content -> {
 			content.accept(WOODEN_STOCK);

@@ -1,10 +1,10 @@
-
 package com.vrmusket.mixin;
 
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.projectile.AbstractHurtingProjectile;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
@@ -15,13 +15,12 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
-import ewewukek.musketmod.BulletEntity;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
+
+import ewewukek.musketmod.BulletEntity;
 
 import static com.vrmusket.VRMusket.isDebugEnabled;
 
@@ -37,30 +36,42 @@ public abstract class BulletEntityMixin extends AbstractHurtingProjectile {
         super(entityType, level);
     }
 
-    @Shadow
-    protected abstract void defineSynchedData();
 
-
-    @Inject(method = "defineSynchedData", at = @At("RETURN"))
-    private void defineSynchedDataInject(CallbackInfo ci) {
-        ((BulletEntity) (Object) this).getEntityData().define(IS_GROUNDED, false);
+    @Override
+    public boolean isPickable() {
+        return this.isGrounded();
     }
 
+    /**
+     * Обрабатывает получение урона пулей.
+     * Если пуля на земле и ее ударили — она исчезает.
+     */
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        if (this.isGrounded()) {
+            // Создаем частицы перед удалением, чтобы было красиво (опционально)
+            this.level().addParticle(ParticleTypes.CRIT, this.getX(), this.getY(), this.getZ(), 0, 0, 0);
+            this.discard();
+            return true;
+        }
+        return super.hurt(source, amount);
+    }
+
+    @Inject(method = "defineSynchedData", at = @At("RETURN"))
+    private void defineSynchedDataInject(SynchedEntityData.Builder builder, CallbackInfo ci) {
+        builder.define(IS_GROUNDED, false);
+    }
+
+
     public boolean isGrounded() {
-        return ((BulletEntity) (Object) this).getEntityData().get(IS_GROUNDED);
+        var data = ((BulletEntity) (Object) this).getEntityData();
+        if (data == null) return false;
+        return data.get(IS_GROUNDED);
     }
 
     public void setGrounded(boolean grounded) {
         ((BulletEntity) (Object) this).getEntityData().set(IS_GROUNDED, grounded);
     }
-
-//    @ModifyConstant(
-//            method = "setVelocity",
-//            constant = @Constant(floatValue = 20.0f)
-//    )
-//    private float modifyVelocityDivisor(float originalDivisor) {
-//        return 20.0f;
-//    }
 
     @ModifyConstant(
             method = "tick",
@@ -70,7 +81,6 @@ public abstract class BulletEntityMixin extends AbstractHurtingProjectile {
         return 400;
     }
 
-
     @ModifyConstant(
             method = "tick()V",
             constant = @Constant(doubleValue = 0.99)
@@ -78,7 +88,7 @@ public abstract class BulletEntityMixin extends AbstractHurtingProjectile {
     private double disableAirResistance(double originalValue) {
         if(isGrounded()){
             return 1.0;
-        }else {
+        } else {
             return originalValue;
         }
     }
@@ -108,11 +118,10 @@ public abstract class BulletEntityMixin extends AbstractHurtingProjectile {
     private double modifyGravityConstant(double originalValue) {
         if(isGrounded()){
             return 0.0;
-        }else {
+        } else {
             return originalValue;
         }
     }
-
 
     @Inject(method = "tick", at = @At("HEAD"), cancellable = true)
     private void tickOnGroundCheck(CallbackInfo ci) {
@@ -190,7 +199,7 @@ public abstract class BulletEntityMixin extends AbstractHurtingProjectile {
         );
 
         if (hitResult.getType() == HitResult.Type.BLOCK) {
-            setGrounded( true);
+            setGrounded(true);
             groundTimer = 0;
             self.noPhysics = true;
             self.setPos(hitResult.getLocation());
@@ -251,6 +260,5 @@ public abstract class BulletEntityMixin extends AbstractHurtingProjectile {
                 world.addParticle(ParticleTypes.SMOKE, pos.x, pos.y, pos.z, 0.0, 0.0, 0.0);
             }
         }
-
     }
 }

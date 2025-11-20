@@ -143,17 +143,17 @@ public class BulletRendererMixin {
         int r = 255, g = 0, b = 0, a = 255;
         // Full brightness
         int light = 0xF000F0;
-        builder.vertex(pose.pose(), x1, y1, z1).color(r, g, b, a)
-                .overlayCoords(OverlayTexture.NO_OVERLAY)
-                .uv2(light)
-                .normal(pose.normal(), 0, 1, 0)
-                .endVertex();
-
-        builder.vertex(pose.pose(), x2, y2, z2).color(r, g, b, a)
-                .overlayCoords(OverlayTexture.NO_OVERLAY)
-                .uv2(light)
-                .normal(pose.normal(), 0, 1, 0)
-                .endVertex();
+//        builder.add(pose.pose(), x1, y1, z1).color(r, g, b, a)
+//                .overlayCoords(OverlayTexture.NO_OVERLAY)
+//                .uv2(light)
+//                .normal(pose.normal(), 0, 1, 0)
+//                .endVertex();
+//
+//        builder.vertex(pose.pose(), x2, y2, z2).color(r, g, b, a)
+//                .overlayCoords(OverlayTexture.NO_OVERLAY)
+//                .uv2(light)
+//                .normal(pose.normal(), 0, 1, 0)
+//                .endVertex();
     }
 
 }

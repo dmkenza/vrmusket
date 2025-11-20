@@ -1,6 +1,5 @@
 package com.vrmusket.mixin.client;
 
-
 import com.vrmusket.VRMusketClient;
 import ewewukek.musketmod.GunItem;
 import net.minecraft.client.player.LocalPlayer;
@@ -17,7 +16,7 @@ public class VRArmHelperMixin {
      * Block the default swing/attack animation for a Musket
      */
     @Redirect(
-            method = "renderVRHand_Main(Lcom/mojang/blaze3d/vertex/PoseStack;F)V",
+            method = "renderVRHand_Main(F)V",
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/client/player/LocalPlayer;getAttackAnim(F)F"

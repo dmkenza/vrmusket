@@ -18,7 +18,6 @@ public class VRMusketRecipes {
     }
 
     private static void registerNewBarrelRecipes(Map<ResourceLocation, JsonElement> map) {
-        // === Blunderbuss Barrel ===
         JsonObject blunderbussBarrelRecipe = new JsonObject();
         blunderbussBarrelRecipe.addProperty("type", "minecraft:crafting_shaped");
 
@@ -34,9 +33,8 @@ public class VRMusketRecipes {
         key.add("F", VRMusketTags.file());
         blunderbussBarrelRecipe.add("key", key);
         blunderbussBarrelRecipe.add("result", result("vrmusket:blunderbuss_barrel", 1));
-        map.put(new ResourceLocation(VRMusket.MOD_ID, "blunderbuss_barrel_manual"), blunderbussBarrelRecipe);
+        map.put(ResourceLocation.fromNamespaceAndPath(VRMusket.MOD_ID, "blunderbuss_barrel_manual"), blunderbussBarrelRecipe);
 
-        // === Musket Barrel ===
         JsonObject musketBarrelRecipe = new JsonObject();
         musketBarrelRecipe.addProperty("type", "minecraft:crafting_shaped");
 
@@ -53,11 +51,10 @@ public class VRMusketRecipes {
         musketBarrelRecipe.add("key", musketKey);
 
         musketBarrelRecipe.add("result", result("vrmusket:musket_barrel", 1));
-        map.put(new ResourceLocation(VRMusket.MOD_ID, "musket_barrel_manual"), musketBarrelRecipe);
+        map.put(ResourceLocation.fromNamespaceAndPath(VRMusket.MOD_ID, "musket_barrel_manual"), musketBarrelRecipe);
     }
 
     private static void registerConvertedRecipes(Map<ResourceLocation, JsonElement> map) {
-        // === Wooden Stock ===
         JsonArray woodenStockIngredients = new JsonArray();
         woodenStockIngredients.add(item("gtceu:treated_wood_planks"));
         woodenStockIngredients.add(item("gtceu:treated_wood_planks"));
@@ -65,11 +62,10 @@ public class VRMusketRecipes {
         woodenStockIngredients.add(VRMusketTags.hammer());
 
         map.put(
-                new ResourceLocation(VRMusket.MOD_ID, "wooden_stock"),
+                ResourceLocation.fromNamespaceAndPath(VRMusket.MOD_ID, "wooden_stock"),
                 createShapelessRecipe(woodenStockIngredients, result("vrmusket:wooden_stock", 1))
         );
 
-        // === Blunderbuss ===
         Map<Character, JsonObject> blunderbussKeys = new HashMap<>();
         blunderbussKeys.put('C', item("vrmusket:blunderbuss_barrel"));
         blunderbussKeys.put('F', item("minecraft:flint_and_steel"));
@@ -85,11 +81,10 @@ public class VRMusketRecipes {
         );
 
         map.put(
-                new ResourceLocation(VRMusket.MOD_ID, "blunderbuss"),
+                ResourceLocation.fromNamespaceAndPath(VRMusket.MOD_ID, "blunderbuss"),
                 createShapedRecipe("equipment", blunderbussPattern, blunderbussKeys, result("musketmod:blunderbuss", 1))
         );
 
-        // === Musket ===
         Map<Character, JsonObject> musketKeys = new HashMap<>();
         musketKeys.put('C', item("vrmusket:musket_barrel"));
         musketKeys.put('F', item("minecraft:flint_and_steel"));
@@ -105,11 +100,10 @@ public class VRMusketRecipes {
         );
 
         map.put(
-                new ResourceLocation(VRMusket.MOD_ID, "musket"),
+                ResourceLocation.fromNamespaceAndPath(VRMusket.MOD_ID, "musket"),
                 createShapedRecipe("equipment", musketPattern, musketKeys, result("musketmod:musket", 1))
         );
 
-        // === Pistol ===
         Map<Character, JsonObject> pistolKeys = new HashMap<>();
         pistolKeys.put('C', item("gtceu:steel_plate"));
         pistolKeys.put('F', item("minecraft:flint_and_steel"));
@@ -125,11 +119,10 @@ public class VRMusketRecipes {
         );
 
         map.put(
-                new ResourceLocation(VRMusket.MOD_ID, "pistol"),
+                ResourceLocation.fromNamespaceAndPath(VRMusket.MOD_ID, "pistol"),
                 createShapedRecipe("equipment", pistolPattern, pistolKeys, result("musketmod:pistol", 1))
         );
 
-        // === Musket with bayonet ===
         Map<Character, JsonObject> bayonetKeys = new HashMap<>();
         bayonetKeys.put('M', item("musketmod:musket"));
         bayonetKeys.put('K', VRMusketTags.knife());
@@ -143,11 +136,10 @@ public class VRMusketRecipes {
         );
 
         map.put(
-                new ResourceLocation(VRMusket.MOD_ID, "musket_with_bayonet"),
+                ResourceLocation.fromNamespaceAndPath(VRMusket.MOD_ID, "musket_with_bayonet"),
                 createShapedRecipe("equipment", bayonetPattern, bayonetKeys, result("musketmod:musket_with_bayonet", 1))
         );
 
-        // === Musket with Scope ===
         Map<Character, JsonObject> scopeKeys = new HashMap<>();
         scopeKeys.put('M', item("musketmod:musket"));
         scopeKeys.put('P', item("minecraft:spyglass"));
@@ -161,14 +153,10 @@ public class VRMusketRecipes {
         );
 
         map.put(
-                new ResourceLocation(VRMusket.MOD_ID, "musket_with_scope"),
+                ResourceLocation.fromNamespaceAndPath(VRMusket.MOD_ID, "musket_with_scope"),
                 createShapedRecipe("equipment", scopePattern, scopeKeys, result("musketmod:musket_with_scope", 1))
         );
     }
-
-    // =================================================================================================
-    // Helper Methods for JSON Construction
-    // =================================================================================================
 
     private static JsonObject createShapedRecipe(String category, List<String> pattern, Map<Character, JsonObject> keys, JsonObject result) {
         JsonObject json = new JsonObject();
@@ -228,11 +216,11 @@ public class VRMusketRecipes {
                 "musket",
                 "pistol",
                 "musket_with_bayonet",
-                "musket_with_scope",
+                "musket_with_scope"
         };
 
         for (String recipeId : musketRecipes) {
-            ResourceLocation key = new ResourceLocation("musketmod", recipeId);
+            ResourceLocation key = ResourceLocation.fromNamespaceAndPath("musketmod", recipeId);
             map.put(key, new JsonObject());
         }
     }

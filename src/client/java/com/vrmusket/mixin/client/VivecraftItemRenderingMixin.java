@@ -88,10 +88,10 @@ public class VivecraftItemRenderingMixin {
 
             if (player.isUsingItem() && player.getUseItemRemainingTicks() > 0 && player.getUsedItemHand() == hand) {
                 charging = true;
-                riptideLevel = EnchantmentHelper.getRiptide(itemStack);
+                riptideLevel =  0;
 
                 if (riptideLevel <= 0 || player.isInWaterOrRain()) {
-                    progress = itemStack.getUseDuration() - (player.getUseItemRemainingTicks() - partialTick + 1.0F);
+                    progress = itemStack.getUseDuration(player) - (player.getUseItemRemainingTicks() - partialTick + 1.0F);
                     rotation.mul(Axis.XP.rotationDegrees(90.0F));
                     translateY += 0.05F;
 

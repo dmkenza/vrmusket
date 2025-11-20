@@ -5,8 +5,7 @@
 	"client": [
 		"BulletRendererMixin",
 		"ItemInHandRendererMixin",
-		"LocalPlayerMixin",
-		"MultiPlayerGameModeMixin"
+		"LocalPlayerMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
