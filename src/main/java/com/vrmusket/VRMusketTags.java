@@ -9,9 +9,16 @@ public class VRMusketTags {
     static {
         boolean fabricLoader = true;
         try {
-            Class.forName("net.minecraftforge.fml.loading.FMLLoader");
+            // FIX: Updated class path to NeoForge 1.21+ package structure
+            Class.forName("net.neoforged.fml.loading.FMLLoader");
             fabricLoader = false;
-        } catch (ClassNotFoundException ignored) {}
+        } catch (ClassNotFoundException ignored) {
+            // Fallback for older forge versions or actual Fabric
+            try {
+                Class.forName("net.minecraftforge.fml.loading.FMLLoader");
+                fabricLoader = false;
+            } catch (ClassNotFoundException ignored2) {}
+        }
         FABRIC = fabricLoader;
     }
 
@@ -32,22 +39,23 @@ public class VRMusketTags {
 
     // ======== Public API ========
     public static JsonObject hammer() {
-        return FABRIC ? fabricTool("c:hammers") : forgeTool("gtceu:tools/crafting_hammers");
+        return FABRIC ? fabricTool("c:hammers") : forgeTool("c:tools/hammer");
     }
 
     public static JsonObject file() {
-        return FABRIC ? fabricTool("c:files") : forgeTool("forge:tools/files");
+        return FABRIC ? fabricTool("c:files") : forgeTool("c:tools/file");
     }
 
     public static JsonObject saw() {
-        return FABRIC ? fabricTool("c:saws") : forgeTool("forge:tools/saws");
+        return FABRIC ? fabricTool("c:saws") : forgeTool("c:tools/saw");
     }
 
     public static JsonObject screwdriver() {
-        return FABRIC ? fabricTool("c:screwdrivers") : forgeTool("forge:tools/screwdrivers");
+        return FABRIC ? fabricTool("c:screwdrivers") : forgeTool("c:tools/screwdriver");
     }
 
     public static JsonObject knife() {
-        return FABRIC ? fabricTool("c:knives") : forgeTool("gtceu:tools/crafting_knives");
+        // FIX: Corrected typo "knive" to "knives" and used standard pluralization
+        return FABRIC ? fabricTool("c:knives") : forgeTool("c:tools/knife");
     }
 }

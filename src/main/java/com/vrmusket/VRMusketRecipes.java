@@ -32,6 +32,7 @@ public class VRMusketRecipes {
         key.add("H", VRMusketTags.hammer());
         key.add("F", VRMusketTags.file());
         blunderbussBarrelRecipe.add("key", key);
+        // FIX: result method updated to use "id"
         blunderbussBarrelRecipe.add("result", result("vrmusket:blunderbuss_barrel", 1));
         map.put(ResourceLocation.fromNamespaceAndPath(VRMusket.MOD_ID, "blunderbuss_barrel_manual"), blunderbussBarrelRecipe);
 
@@ -203,7 +204,8 @@ public class VRMusketRecipes {
 
     private static JsonObject result(String itemId, int count) {
         JsonObject json = new JsonObject();
-        json.addProperty("item", itemId);
+        // FIX: Changed "item" to "id" to match modern Minecraft JSON format expected by NeoForge
+        json.addProperty("id", itemId);
         if (count > 1) {
             json.addProperty("count", count);
         }
@@ -221,7 +223,9 @@ public class VRMusketRecipes {
 
         for (String recipeId : musketRecipes) {
             ResourceLocation key = ResourceLocation.fromNamespaceAndPath("musketmod", recipeId);
-            map.put(key, new JsonObject());
+            // FIX: Removed put(new JsonObject()), changed to remove().
+            // Parsing an empty object crashes the game due to missing "type".
+            map.remove(key);
         }
     }
 }
